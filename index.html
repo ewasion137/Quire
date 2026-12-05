@@ -4,17 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quire - Tiling Window Manager for Windows</title>
+  <link rel="icon" type="image/png" href="assets/Quire.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="is-intro-active">
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+    <div class="intro-grid"></div>
+    <img src="assets/Quire.png" alt="Quire Logo" class="intro-emblem" id="intro-emblem">
+
+    <div class="intro-window" id="intro-window">
+      <div class="intro-corner tl"></div>
+      <div class="intro-corner tr"></div>
+      <div class="intro-corner bl"></div>
+      <div class="intro-corner br"></div>
+
+      <div class="intro-emblem-slot" id="intro-emblem-slot"></div>
+
+      <div class="intro-banner-wrap">
+        <img src="assets/banner.svg" alt="QuireTWM" class="intro-banner">
+      </div>
+
+      <div class="intro-progress">
+        <div class="intro-progress-bar"></div>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip" id="intro-skip">Skip [ESC]</button>
+  </div>
+
+  <div class="bg-ribbon-field" id="bg-ribbon-field" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
   <header class="top-nav">
     <div class="nav-inner">
       <div class="brand">
         <a href="index.html" class="brand-link">
-          <span class="brand-box"></span>
+          <img src="assets/Quire.png" alt="" class="brand-logo">
           <span class="brand-name">QUIRE</span>
         </a>
         <span class="version-tag" id="nav-version-tag">latest</span>
@@ -23,7 +51,7 @@
       <nav class="nav-menu">
         <a href="#preview" class="nav-link">Preview</a>
         <a href="#simulator" class="nav-link">Simulator</a>
-        <a href="#features" class="nav-link">Features</a>
+        <a href="#features" class="nav-link">Modules</a>
         <a href="#architecture" class="nav-link">Specs</a>
         <a href="#bindings" class="nav-link">Shortcuts</a>
         <a href="configgen.html" class="nav-link">Config Tool</a>
@@ -38,13 +66,13 @@
 
   <main>
     <section class="hero-block">
-      <div class="system-chip">Windows 10 / 11 Native 64-bit</div>
-      <h1 class="hero-title">Horizontal ribbon tiling for your desktop</h1>
-      <p class="hero-summary">
+      <div class="system-chip hero-anim" style="--d: 0ms">Windows 10 / 11 Native 64-bit</div>
+      <h1 class="hero-title hero-anim" style="--d: 70ms">Horizontal ribbon tiling for your desktop</h1>
+      <p class="hero-summary hero-anim" style="--d: 140ms">
         An infinite scrollable strip of windows. Native C++ and Win32 core, hardware Direct2D overlays and Lua 5.4 live configuration.
       </p>
 
-      <div class="hero-actions">
+      <div class="hero-actions hero-anim" style="--d: 210ms">
         <a href="https://github.com/ewasion137/QuireTWM/releases/latest" id="hero-download-btn" class="hero-btn-primary">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 2v8.5m0 0L4.5 7M8 10.5L11.5 7M2.5 13.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -54,12 +82,12 @@
         <a href="configgen.html" class="hero-btn-secondary">Config Builder</a>
       </div>
 
-      <div class="hero-meta" id="release-meta">
+      <div class="hero-meta hero-anim" id="release-meta" style="--d: 280ms">
         Zero dependencies · Single binary · MIT License
       </div>
     </section>
 
-    <section id="preview" class="stage-section">
+    <section id="preview" class="stage-section reveal-block">
       <div class="stage-toolbar">
         <div class="stage-meta">
           <span class="meta-label">PREVIEW</span>
@@ -81,7 +109,7 @@
       </div>
     </section>
 
-    <section id="simulator" class="stage-section">
+    <section id="simulator" class="stage-section reveal-block">
       <div class="stage-toolbar">
         <div class="stage-meta">
           <span class="meta-label">RIBBON SIMULATOR</span>
@@ -92,6 +120,7 @@
 
         <div class="stage-buttons">
           <button class="stage-btn" id="btn-left" type="button">&larr; Left [H]</button>
+          <button class="stage-btn" id="btn-stack" type="button">Stack [J/K]</button>
           <button class="stage-btn" id="btn-preset" type="button">Preset [D]</button>
           <button class="stage-btn" id="btn-right" type="button">Right [L] &rarr;</button>
         </div>
@@ -125,8 +154,8 @@
               </div>
               <div class="window-surface">
                 <pre><code>quire-cli focus right
-quire-cli set-width 0.66
-status: OK [4ms]</code></pre>
+quire-cli preset
+status: OK</code></pre>
               </div>
             </div>
             <div class="app-window">
@@ -175,11 +204,11 @@ Frame time: 0.8ms</code></pre>
         </div>
       </div>
       <div class="stage-footer">
-        Use keys [H] [L] [D] or click windows directly to move camera.
+        Keys: [H] [L] columns, [J] [K] stack, [D] width preset, or click any window directly.
       </div>
     </section>
 
-    <section id="features" class="specs-section">
+    <section id="features" class="specs-section reveal-block">
       <div class="block-title">
         <span class="block-num">01</span>
         <h2>Built-in Modules</h2>
@@ -212,40 +241,48 @@ Frame time: 0.8ms</code></pre>
       </div>
     </section>
 
-    <section id="architecture" class="specs-section">
+    <section id="architecture" class="specs-section reveal-block">
       <div class="block-title">
         <span class="block-num">02</span>
         <h2>Architecture Specs</h2>
       </div>
 
-      <div class="specs-grid">
-        <div class="spec-card">
-          <div class="spec-head">KERNEL</div>
-          <h3>Native Win32 Loop</h3>
-          <p>Runs through WinEvent hooks and raw window messages without background polling loops.</p>
+      <div class="arch-grid">
+        <div class="arch-item">
+          <div class="arch-key">KERNEL</div>
+          <div class="arch-body">
+            <h3>Native Win32 Loop</h3>
+            <p>Runs through WinEvent hooks and raw window messages without background polling loops.</p>
+          </div>
         </div>
 
-        <div class="spec-card">
-          <div class="spec-head">PHYSICS</div>
-          <h3>Runge-Kutta Spring</h3>
-          <p>Supports exact spring physics plus 10 easing curves, 8 active border idle effects and window close animations.</p>
+        <div class="arch-item">
+          <div class="arch-key">PHYSICS</div>
+          <div class="arch-body">
+            <h3>Analytical Spring Solver</h3>
+            <p>Closed-form damped harmonic oscillator plus 10 easing curves, 8 idle border effects and close animations.</p>
+          </div>
         </div>
 
-        <div class="spec-card">
-          <div class="spec-head">RENDER</div>
-          <h3>Direct2D Layer</h3>
-          <p>Borders, glow, shadows, Alt+Tab switcher and HUD elements drawn through the hardware GPU pipeline.</p>
+        <div class="arch-item">
+          <div class="arch-key">RENDER</div>
+          <div class="arch-body">
+            <h3>Direct2D Layer</h3>
+            <p>Borders, glow, shadows, Alt+Tab switcher and HUD elements drawn through the hardware GPU pipeline.</p>
+          </div>
         </div>
 
-        <div class="spec-card">
-          <div class="spec-head">CONTROL</div>
-          <h3>Lua 5.4 Runtime</h3>
-          <p>Configure gaps, colors, keybindings, autostart, floating rules and event hooks with live reload.</p>
+        <div class="arch-item">
+          <div class="arch-key">CONTROL</div>
+          <div class="arch-body">
+            <h3>Lua 5.4 Runtime</h3>
+            <p>Configure gaps, colors, keybindings, autostart, floating rules and event hooks with live reload.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="bindings" class="bindings-section">
+    <section id="bindings" class="bindings-section reveal-block">
       <div class="block-title">
         <span class="block-num">03</span>
         <h2>Default Shortcuts</h2>
@@ -268,7 +305,7 @@ Frame time: 0.8ms</code></pre>
             </tr>
             <tr>
               <td><kbd>Alt</kbd> + <kbd>J</kbd> / <kbd>K</kbd></td>
-              <td>Move focus up and down within column</td>
+              <td>Move focus down and up within column</td>
               <td>Stack</td>
             </tr>
             <tr>
@@ -316,7 +353,7 @@ Frame time: 0.8ms</code></pre>
       </div>
     </section>
 
-    <section class="cta-banner">
+    <section class="cta-banner reveal-block">
       <div class="cta-inner">
         <div>
           <h3>Build your own layout</h3>
@@ -333,6 +370,7 @@ Frame time: 0.8ms</code></pre>
     <div class="footer-inner">
       <span>Quire Project</span>
       <div class="footer-links">
+        <button type="button" class="footer-replay-btn" id="replay-intro-btn">Replay Intro</button>
         <a href="configgen.html">Configuration</a>
         <a href="https://github.com/ewasion137/QuireTWM/releases/latest">Latest Release</a>
         <a href="https://github.com/ewasion137/QuireTWM">GitHub</a>
