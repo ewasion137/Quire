@@ -512,7 +512,8 @@ input[type="color"]::-webkit-color-swatch {
   margin-bottom: 10px;
 }
 
-.quick-rule {
+.quick-rule,
+.quick-ws-rule {
   background: transparent;
   border: 1px dashed var(--border);
   color: var(--text-dim);
@@ -523,7 +524,8 @@ input[type="color"]::-webkit-color-swatch {
   cursor: pointer;
 }
 
-.quick-rule:hover {
+.quick-rule:hover,
+.quick-ws-rule:hover {
   color: var(--text);
   border-color: var(--accent);
 }
@@ -968,6 +970,39 @@ input[type="color"]::-webkit-color-swatch {
 
 .code-body::-webkit-scrollbar-thumb {
   border-color: var(--bg-surface);
+}
+
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pad-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.pad-item span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+.pad-item input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  outline: none;
 }
 
 @media (max-width: 1020px) {
